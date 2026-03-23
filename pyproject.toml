@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skilmd"
+version = "0.1.0"
+description = "Living SKILL.md generator for AI coding agents — full synthesis and incremental patch updates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["ai", "agents", "codebase", "skill", "llm", "copilot"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "openai>=1.0",
+    "anthropic>=0.20",
+    "google-generativeai>=0.5",
+    "gitpython>=3.1",
+    "rich>=13.0",
+    "unidiff>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "ruff", "mypy"]
+
+[project.scripts]
+skilmd = "skilmd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["skilmd*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
