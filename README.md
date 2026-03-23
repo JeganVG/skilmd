@@ -1,4 +1,4 @@
-# skilmd
+# SkilMD
 
 **Living SKILL.md generator for AI coding agents.**
 
